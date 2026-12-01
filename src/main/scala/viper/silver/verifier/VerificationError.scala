@@ -735,4 +735,12 @@ object reasons {
     override def offendingNode: ErrorNode = innerReason.offendingNode
     def withNode(offendingNode: errors.ErrorNode = this.offendingNode) = QueryTimedOut(innerReason.withNode(offendingNode).asInstanceOf[ErrorReason], queryTime)
   }
+
+  case class AssertionInIsabelle(assertion: Exp) extends AbstractErrorReason {
+    val id = "assertion.isabelle"
+    def offendingNode: ErrorNode = assertion
+    def readableMessage = s"Assertion $assertion was assumed and should be proven in Isabelle."
+
+    def withNode(offendingNode: errors.ErrorNode = this.offendingNode) = AssertionInIsabelle(offendingNode.asInstanceOf[Exp])
+  }
 }

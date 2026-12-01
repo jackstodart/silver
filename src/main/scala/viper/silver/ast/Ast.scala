@@ -364,6 +364,10 @@ trait Info {
     case _: T => NoInfo
     case info => info
   }
+
+  /** Whether this info (or any info nested within a [[ConsInfo]]) contains an [[AnnotationInfo]] with key `ann`. */
+  def hasAnnotation(ann: String): Boolean =
+    getAllInfos[AnnotationInfo].exists(_.values.contains(ann))
 }
 
 /** A default `Info` that is empty. */
